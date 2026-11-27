@@ -1,0 +1,98 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --text-primary: #0b1120;
+  --text-muted: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+}
+
+html.dark {
+  --bg-app: #070b16;
+  --bg-card: #0f172a;
+  --bg-elevated: #172036;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(221, 214, 254, 0.12);
+}
+
+html.high-contrast {
+  --bg-app: #000000;
+  --bg-card: #0a0a0a;
+  --bg-elevated: #141414;
+  --text-primary: #ffffff;
+  --text-muted: #e2e8f0;
+  --border-subtle: #ffffff;
+}
+
+html.high-contrast:not(.dark) {
+  --bg-app: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --text-primary: #000000;
+  --text-muted: #1e293b;
+  --border-subtle: #000000;
+}
+
+html.font-scale-normal {
+  font-size: 16px;
+}
+html.font-scale-large {
+  font-size: 18px;
+}
+html.font-scale-xl {
+  font-size: 20px;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.velo-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  @apply rounded-2xl shadow-sm;
+}
+
+.velo-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  @apply rounded-xl;
+}
+
+.velo-input {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  @apply w-full rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-violet-500 transition;
+}
+
+.velo-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 active:scale-[0.99] text-white font-semibold px-4 py-2.5 text-sm transition shadow-md shadow-violet-600/20 disabled:opacity-50;
+}
+
+.velo-btn-secondary {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-medium px-4 py-2.5 text-sm hover:opacity-90 transition disabled:opacity-50;
+}
+
+.velo-btn-sos {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-crimson-600 hover:bg-crimson-500 active:scale-[0.98] text-white font-bold px-4 py-2.5 text-sm transition shadow-lg shadow-crimson-600/30;
+}
+
+.leaflet-container {
+  z-index: 1;
+  border-radius: 1rem;
+  font-family: inherit;
+}
